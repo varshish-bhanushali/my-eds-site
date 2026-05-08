@@ -1,0 +1,131 @@
+.accordion {
+  border-top: 1px solid #d5d9e1;
+}
+
+.accordion .accordion-item {
+  border-bottom: 1px solid #d5d9e1;
+}
+
+.accordion .accordion-heading {
+  margin: 0;
+}
+
+.accordion .accordion-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accordion .accordion-trigger:hover {
+  color: #1f4db8;
+}
+
+.accordion .accordion-trigger:focus-visible {
+  outline: 2px solid #1f4db8;
+  outline-offset: 4px;
+}
+
+.accordion .accordion-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.accordion .accordion-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: #1f4db8;
+}
+
+.accordion .accordion-icon::before,
+.accordion .accordion-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: currentcolor;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+.accordion .accordion-icon-plus-minus::before {
+  width: 16px;
+  height: 2px;
+}
+
+.accordion .accordion-icon-plus-minus::after {
+  width: 2px;
+  height: 16px;
+}
+
+.accordion .accordion-trigger[aria-expanded='true'] .accordion-icon-plus-minus::after {
+  transform: translate(-50%, -50%) scaleY(0);
+}
+
+.accordion .accordion-icon-chevron::before,
+.accordion .accordion-icon-chevron::after {
+  top: 9px;
+  width: 11px;
+  height: 2px;
+}
+
+.accordion .accordion-icon-chevron::before {
+  left: 6px;
+  transform: translate(0, 0) rotate(45deg);
+}
+
+.accordion .accordion-icon-chevron::after {
+  left: auto;
+  right: 6px;
+  transform: translate(0, 0) rotate(-45deg);
+}
+
+.accordion .accordion-trigger[aria-expanded='true'] .accordion-icon-chevron::before {
+  transform: translate(0, 0) rotate(-45deg);
+}
+
+.accordion .accordion-trigger[aria-expanded='true'] .accordion-icon-chevron::after {
+  transform: translate(0, 0) rotate(45deg);
+}
+
+.accordion .accordion-panel[hidden] {
+  display: none;
+}
+
+.accordion .accordion-panel-content {
+  padding: 0 0 20px;
+}
+
+.accordion .accordion-panel-content > :first-child {
+  margin-top: 0;
+}
+
+.accordion .accordion-panel-content > :last-child {
+  margin-bottom: 0;
+}
+
+@media (width >= 600px) {
+  .accordion .accordion-trigger {
+    padding: 24px 0;
+  }
+
+  .accordion .accordion-title {
+    font-size: 1.25rem;
+  }
+
+  .accordion .accordion-panel-content {
+    padding-bottom: 24px;
+  }
+}

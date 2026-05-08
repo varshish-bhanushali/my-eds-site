@@ -1,0 +1,81 @@
+function buildAccordionItem(row, index, useChevronIcons, idPrefix) {
+  const [titleContent, bodyContent] = [...row.children];
+
+  if (!titleContent) {
+    return null;
+  }
+
+  const item = document.createElement('div');
+  item.className = 'accordion-item';
+
+  const heading = document.createElement('h3');
+  heading.className = 'accordion-heading';
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'accordion-trigger';
+  button.setAttribute('aria-expanded', 'false');
+
+  const panelId = `${idPrefix}-panel-${index}`;
+  const buttonId = `${idPrefix}-trigger-${index}`;
+  button.id = buttonId;
+  button.setAttribute('aria-controls', panelId);
+
+  const title = document.createElement('span');
+  title.className = 'accordion-title';
+  title.append(...titleContent.childNodes);
+
+  const icon = document.createElement('span');
+  icon.className = `accordion-icon ${useChevronIcons ? 'accordion-icon-chevron' : 'accordion-icon-plus-minus'}`;
+  icon.setAttribute('aria-hidden', 'true');
+
+  button.append(title, icon);
+  heading.append(button);
+
+  const panel = document.createElement('div');
+  panel.className = 'accordion-panel';
+  panel.id = panelId;
+  panel.setAttribute('role', 'region');
+  panel.setAttribute('aria-labelledby', buttonId);
+  panel.hidden = true;
+
+  const panelContent = document.createElement('div');
+  panelContent.className = 'accordion-panel-content';
+
+  if (bodyContent) {
+    panelContent.append(...bodyContent.childNodes);
+  }
+
+  panel.append(panelContent);
+  item.append(heading, panel);
+
+  button.addEventListener('click', () => {
+    const isExpanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!isExpanded));
+    panel.hidden = isExpanded;
+  });
+
+  return item;
+}
+
+/**
+ * loads and decorates the accordion block
+ * @param {Element} block The block element
+ */
+export default function decorate(block) {
+  const section = block.closest('.section');
+  const useChevronIcons = [
+    block,
+    section,
+  ].some((element) => element && (
+    element.classList.contains('chevron')
+    || element.classList.contains('chavron')
+    || element.classList.contains('brackets')
+  ));
+  const idPrefix = `accordion-${crypto.randomUUID().slice(0, 8)}`;
+  const items = [...block.children]
+    .map((row, index) => buildAccordionItem(row, index, useChevronIcons, idPrefix))
+    .filter(Boolean);
+
+  block.replaceChildren(...items);
+}
