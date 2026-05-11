@@ -1,3 +1,22 @@
+function getHeadingTag(titleContent) {
+  const authoredHeading = titleContent.querySelector(':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6');
+  return authoredHeading?.tagName.toLowerCase() || 'div';
+}
+
+function buildTitleContent(titleContent) {
+  const title = document.createElement('span');
+  title.className = 'accordion-title';
+
+  const authoredHeading = titleContent.querySelector(':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6');
+  if (authoredHeading && titleContent.children.length === 1) {
+    title.append(...authoredHeading.childNodes);
+  } else {
+    title.append(...titleContent.childNodes);
+  }
+
+  return title;
+}
+
 function buildAccordionItem(row, index, useChevronIcons, idPrefix) {
   const [titleContent, bodyContent] = [...row.children];
 
@@ -8,7 +27,7 @@ function buildAccordionItem(row, index, useChevronIcons, idPrefix) {
   const item = document.createElement('div');
   item.className = 'accordion-item';
 
-  const heading = document.createElement('h3');
+  const heading = document.createElement(getHeadingTag(titleContent));
   heading.className = 'accordion-heading';
 
   const button = document.createElement('button');
@@ -21,9 +40,7 @@ function buildAccordionItem(row, index, useChevronIcons, idPrefix) {
   button.id = buttonId;
   button.setAttribute('aria-controls', panelId);
 
-  const title = document.createElement('span');
-  title.className = 'accordion-title';
-  title.append(...titleContent.childNodes);
+  const title = buildTitleContent(titleContent);
 
   const icon = document.createElement('span');
   icon.className = `accordion-icon ${useChevronIcons ? 'accordion-icon-chevron' : 'accordion-icon-plus-minus'}`;
